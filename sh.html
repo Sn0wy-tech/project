@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра Шашки (Checkers)</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #333; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; user-select: none; }
+        .game-container { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 25px rgba(0,0,0,0.1); text-align: center; max-width: 440px; width: 100%; }
+        
+        .scoreboard { display: flex; justify-content: space-around; margin-bottom: 15px; background: #e9ecef; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 16px; }
+        .score-item { display: flex; align-items: center; gap: 8px; }
+        .mini-piece { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+        .mini-piece.red { background: #ffffff; }
+        .mini-piece.black { background: #212529; }
+        
+        .status { font-size: 18px; font-weight: bold; min-height: 27px; margin-bottom: 15px; color: #495057; }
+        
+        /* 8x8 Chessboard Grid Setup */
+        .board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); background: #f0d9b5; border: 4px solid #b58863; border-radius: 4px; aspect-ratio: 1 / 1; width: 100%; box-sizing: border-box; }
+        .cell { display: flex; justify-content: center; align-items: center; aspect-ratio: 1 / 1; cursor: default; position: relative; }
+        .cell.dark { background: #b58863; }
+        .cell.light { background: #f0d9b5; }
+        
+        /* Interactive States */
+        .cell.selected { background: #7a9a60 !important; }
+        .cell.hint::after { content: ''; width: 16px; height: 16px; border-radius: 50%; background: rgba(0, 255, 0, 0.4); pointer-events: none; position: absolute; }
+        
+        /* Checker Pieces */
+        .piece { width: 80%; height: 80%; border-radius: 50%; box-shadow: 0 3px 6px rgba(0,0,0,0.4); cursor: pointer; transition: transform 0.15s; display: flex; justify-content: center; align-items: center; font-size: 24px; font-weight: bold; }
+        .piece.red { background: #ffffff; border: 1px solid #b21f2d; color: #fff; }
+        .piece.black { background: #212529; border: 1px solid #000; color: #fff; }
+        .piece.king::before { content: '👑'; font-size: 16px; }
+        
+        button { padding: 10px 24px; border: none; border-radius: 6px; background: #28a745; color: white; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.2s; width: 100%; display: none; margin-top: 15px; }
+        button:hover { background: #218838; }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h2>Шашки</h2>
+    
+    <div class="scoreboard">
+        <div class="score-item">
+            <div class="mini-piece red"></div> Вы (<Белые>): <span id="scorePlayer">12</span>
+        </div>
+        <div class="score-item">
+            <div class="mini-piece black"></div> Бот (Черные): <span id="scoreBot">12</span>
+        </div>
+    </div>
+
+    <div class="status" id="statusField">Ваш ход!</div>
+
+    <div class="board" id="gameBoard"></div>
+
+    <button id="restartBtn">Играть снова</button>
+</div>
+
+<script src="sh.js"></script>
+</body>
+</html>

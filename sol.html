@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра Солитер / Пасьянс (Solitaire)</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0b6623; color: white; margin: 0; padding: 20px; user-select: none; min-height: 100vh; box-sizing: border-box; }
+        header { display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto 20px auto; background: rgba(0,0,0,0.2); padding: 10px 20px; border-radius: 8px; }
+        h1 { margin: 0; font-size: 24px; }
+        button { padding: 8px 16px; border: none; border-radius: 4px; background: #28a745; color: white; font-weight: bold; cursor: pointer; font-size: 14px; }
+        button:hover { background: #218838; }
+        
+        .table { display: grid; grid-template-rows: auto 1fr; gap: 40px; max-width: 900px; margin: 0 auto; }
+        .top-row, .tableau-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 15px; }
+        
+        .zone { border: 2px dashed rgba(255,255,255,0.2); border-radius: 8px; min-height: 120px; position: relative; background: rgba(0,0,0,0.1); }
+        .tableau-zone { min-height: 450px; }
+        
+        /* Card Styling Elements */
+        .card { width: 100%; height: 120px; border-radius: 6px; background: white; color: black; box-shadow: 0 2px 5px rgba(0,0,0,0.3); position: absolute; top: 0; left: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 8px; box-sizing: border-box; font-weight: bold; font-size: 18px; cursor: pointer; border: 1px solid #ccc; }
+        .card.back { background: #2e5b82; border: 3px solid white; color: transparent; background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 0); background-size: 10px 10px; cursor: default; }
+        .card.red { color: #dc3545; }
+        .card.black { color: #212529; }
+        .card .suit-big { font-size: 32px; align-self: center; line-height: 1; }
+        .card.dragging { opacity: 0.5; transform: scale(1.05); z-index: 1000 !important; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Пасьянс Косынка</h1>
+    <button id="restartBtn">Новая игра</button>
+</header>
+
+<div class="table">
+    <!-- Top Row: Stock, Waste, and 4 Foundations -->
+    <div class="top-row">
+        <div class="zone" id="stock" title="Колода"></div>
+        <div class="zone" id="waste" title="Сброс"></div>
+        <div></div> <!-- Empty Spacer Grid Gap Element -->
+        <div class="zone foundation" id="f-0" data-suit="♥"></div>
+        <div class="zone foundation" id="f-1" data-suit="♦"></div>
+        <div class="zone foundation" id="f-2" data-suit="♣"></div>
+        <div class="zone foundation" id="f-3" data-suit="♠"></div>
+    </div>
+
+    <!-- Bottom Row: 7 Tableau Piles columns -->
+    <div class="tableau-row">
+        <div class="zone tableau-zone" id="t-0"></div>
+        <div class="zone tableau-zone" id="t-1"></div>
+        <div class="zone tableau-zone" id="t-2"></div>
+        <div class="zone tableau-zone" id="t-3"></div>
+        <div class="zone tableau-zone" id="t-4"></div>
+        <div class="zone tableau-zone" id="t-5"></div>
+        <div class="zone tableau-zone" id="t-6"></div>
+    </div>
+</div>
+
+<script src="sol.js"></script>
+</body>
+</html>

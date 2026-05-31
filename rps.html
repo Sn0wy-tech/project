@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Камень, Ножницы, Бумага</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #eef2f3; user-select: none; }
+        .game-container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); text-align: center; max-width: 400px; width: 100%; }
+        .scoreboard { display: flex; justify-content: space-around; margin-bottom: 25px; font-size: 18px; font-weight: bold; background: #f8f9fa; padding: 12px; border-radius: 8px; border: 1px solid #dee2e6; }
+        .choices-display { display: flex; justify-content: space-around; margin: 20px 0; font-size: 48px; min-height: 72px; }
+        .choice-label { font-size: 14px; color: #6c757d; margin-top: 5px; }
+        .display-box { display: flex; flex-direction: column; align-items: center; width: 100px; }
+        .status { font-size: 20px; font-weight: bold; min-height: 30px; margin: 20px 0; color: #495057; }
+        .buttons-container { display: flex; justify-content: space-between; gap: 10px; margin-top: 25px; }
+        .action-btn { flex: 1; padding: 15px 0; border: 2px solid #dee2e6; border-radius: 10px; background: #f8f9fa; font-size: 28px; cursor: pointer; transition: all 0.2s ease; }
+        .action-btn:hover { background: #e9ecef; transform: translateY(-2px); border-color: #adb5bd; }
+        .action-btn:active { transform: translateY(0); }
+        #resetBtn { margin-top: 20px; padding: 10px 20px; border: none; border-radius: 6px; background: #6c757d; color: white; font-size: 14px; font-weight: bold; cursor: pointer; transition: background 0.2s; width: 100%; }
+        #resetBtn:hover { background: #5a6268; }
+        .text-win { color: #28a745; }
+        .text-lose { color: #dc3545; }
+        .text-draw { color: #ffc107; }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h2>Камень, Ножницы, Бумага</h2>
+    
+    <div class="scoreboard">
+        <div>Вы: <span id="playerScore">0</span></div>
+        <div>Бот: <span id="botScore">0</span></div>
+    </div>
+
+    <div class="choices-display">
+        <div class="display-box">
+            <div id="playerChoiceDisplay">❓</div>
+            <div class="choice-label">Вы</div>
+        </div>
+        <div style="align-self: center; font-size: 24px; color: #ced4da;">VS</div>
+        <div class="display-box">
+            <div id="botChoiceDisplay">❓</div>
+            <div class="choice-label">Бот</div>
+        </div>
+    </div>
+
+    <div class="status" id="statusField">Сделайте ваш ход!</div>
+
+    <div class="buttons-container">
+        <button class="action-btn" data-choice="rock">🪨</button>
+        <button class="action-btn" data-choice="paper">📄</button>
+        <button class="action-btn" data-choice="scissors">✂️</button>
+    </div>
+
+    <button id="resetBtn">Сбросить счет</button>
+</div>
+
+<script src="rps.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реверси (Отелло) — На двоих</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        h1 { margin-bottom: 5px; font-size: 2rem; }
+        .score-board {
+            display: flex;
+            gap: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .score-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .status {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            min-height: 27px;
+            font-weight: 500;
+        }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(8, 50px);
+            grid-template-rows: repeat(8, 50px);
+            gap: 2px;
+            background-color: #065f46;
+            padding: 6px;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        .cell {
+            background-color: #10b981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+        /* Стилизация фишек */
+        .disc {
+            width: 84%;
+            height: 84%;
+            border-radius: 50%;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: inset -3px -3px 5px rgba(0,0,0,0.3), 1px 2px 4px rgba(0,0,0,0.2);
+        }
+        .disc.black { background-color: #111827; }
+        .disc.white { background-color: #f9fafb; }
+        
+        /* Подсветка доступных ходов */
+        .cell.suggested::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+        }
+        .cell.suggested:hover::after {
+            background-color: rgba(255, 255, 255, 0.7);
+            transform: scale(1.2);
+        }
+        .btn-reset {
+            margin-top: 25px;
+            padding: 10px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #fff;
+            background-color: #3b82f6;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-reset:hover { background-color: #2563eb; }
+    </style>
+</head>
+<body>
+
+    <h1>Реверси</h1>
+    
+    <div class="score-board">
+        <div class="score-item">⚫ Черные: <span id="black-score">2</span></div>
+        <div class="score-item">⚪ Белые: <span id="white-score">2</span></div>
+    </div>
+
+    <div class="status" id="status-text">Ход черных ⚫</div>
+
+    <div class="board" id="game-board"></div>
+
+    <button class="btn-reset" id="reset-btn">Начать заново</button>
+
+    <script src="drunr.js"></script>
+</body>
+</html>

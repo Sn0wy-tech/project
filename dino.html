@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра Динозаврик (T-Rex Runner)</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f7f7f7; color: #333; user-select: none; }
+        .game-container { text-align: center; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); position: relative; }
+        .score-board { font-family: monospace; font-size: 20px; font-weight: bold; text-align: right; margin-bottom: 10px; color: #535353; letter-spacing: 1px; }
+        canvas { background: #8eeeff; display: block; }
+        .controls-hint { margin-top: 15px; font-size: 14px; color: #777; }
+        button { display: none; position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%); padding: 12px 28px; border: 2px solid #535353; border-radius: 6px; background: white; color: #535353; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.2s; z-index: 10; }
+        button:hover { background: #535353; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <div class="score-board">HI <span id="highScore">00000</span> &nbsp; <span id="currentScore">00000</span></div>
+    
+    <canvas id="gameCanvas" width="600" height="200"></canvas>
+
+    <button id="restartBtn">ИГРАТЬ СНОВА</button>
+    <p class="controls-hint">Управление: <b>Пробел / Стрелка Вверх</b> (Прыжок) | <b>Стрелка Вниз</b> (Пригнуть динозавра)</p>
+</div>
+
+<script src="dino.js"></script>
+</body>
+</html>
